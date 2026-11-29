@@ -1,6 +1,6 @@
 # 智程 AI 跑步教练
 
-智程 10km 跑步训练应用。前端为原生 HTML/CSS/JavaScript，后端为 FastAPI，数据存储于独立 MySQL 容器。
+智程跑步训练应用。前端为原生 HTML/CSS/JavaScript，后端为 FastAPI，数据存储于独立 MySQL 容器。
 
 ## 项目结构
 
