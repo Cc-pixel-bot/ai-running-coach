@@ -611,12 +611,24 @@
     const pauseButton = document.querySelector('.run-control-button.pause');
     const progressCircle = stopButton?.querySelector('.hold-progress');
     const gpsBadge = document.querySelector('.run-top .pill');
-    let seconds = 0, paused = false, hasFix = false, lastPoint = null, distanceMeters = 0, watchId = null, paceSegments = [];
+    const savedRun = state.liveRun && typeof state.liveRun === 'object' ? state.liveRun : null;
+    let seconds = Math.max(0, Number(savedRun?.seconds) || 0), paused = Boolean(savedRun?.paused), hasFix = Boolean(savedRun), lastPoint = null, distanceMeters = Math.max(0, Number(savedRun?.distanceMeters) || 0), watchId = null, paceSegments = Array.isArray(savedRun?.paceSegments) ? savedRun.paceSegments : [];
     let holdStart = 0, holdFrame = 0, runEnded = false;
     const holdDuration = 1700;
     const circumference = 2 * Math.PI * 36;
-    let activeStartedAt = 0, pausedAt = 0, pausedTotal = 0;
+    let activeStartedAt = hasFix ? Date.now() - seconds * 1000 : 0, pausedAt = paused ? Date.now() : 0, pausedTotal = 0, screenLock = null;
     const setGps = (text, color = '#52dfbf') => { if (gpsBadge) { gpsBadge.textContent = `● ${text}`; gpsBadge.style.color = color; } };
+    const keepScreenAwake = async () => {
+      if (!navigator.wakeLock || paused || document.hidden || screenLock) return;
+      try {
+        const lock = await navigator.wakeLock.request('screen');
+        if (paused || document.hidden || runEnded) { await lock.release(); return; }
+        screenLock = lock;
+        screenLock.addEventListener('release', () => { screenLock = null; });
+      }
+      catch (_) { screenLock = null; }
+    };
+    const releaseScreenLock = () => { if (screenLock) { screenLock.release().catch(() => {}); screenLock = null; } };
     const renderRun = () => {
       seconds = hasFix ? Math.max(0, Math.floor(((paused ? pausedAt : Date.now()) - activeStartedAt - pausedTotal) / 1000)) : 0;
       const min = String(Math.floor(seconds / 60)).padStart(2, '0'), sec = String(seconds % 60).padStart(2, '0');
@@ -640,18 +652,21 @@
           metrics[0].textContent = `${Math.floor(paceSeconds / 60)}'${String(paceSeconds % 60).padStart(2, '0')}"`;
         } else metrics[0].textContent = '—';
       }
+      if (hasFix && !runEnded) { state.liveRun = { seconds, distanceMeters, paused, paceSegments }; save(); }
     };
     const timer = window.setInterval(renderRun, 1000);
     const radians = (degrees) => degrees * Math.PI / 180;
     const metersBetween = (a, b) => { const dLat = radians(b.latitude - a.latitude), dLon = radians(b.longitude - a.longitude); const x = Math.sin(dLat / 2) ** 2 + Math.cos(radians(a.latitude)) * Math.cos(radians(b.latitude)) * Math.sin(dLon / 2) ** 2; return 6371000 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); };
-    if (!navigator.geolocation) setGps('设备不支持GPS', '#ff6b6b');
+    if (!window.isSecureContext) setGps('定位需要 HTTPS 地址', '#ff6b6b');
+    else if (!navigator.geolocation) setGps('设备不支持GPS', '#ff6b6b');
     else {
-      setGps('正在获取GPS…', '#f0b44d');
+      setGps(savedRun ? '正在恢复训练并连接GPS…' : '正在获取GPS…', '#f0b44d');
+      if (savedRun && !paused) keepScreenAwake();
       watchId = navigator.geolocation.watchPosition((position) => {
         const point = position.coords;
         if (point.accuracy > 35) { setGps(`GPS信号较弱 ±${Math.round(point.accuracy)}米`, '#f0b44d'); return; }
         const current = { latitude: point.latitude, longitude: point.longitude, at: position.timestamp || Date.now() };
-        if (!hasFix) { hasFix = true; activeStartedAt = Date.now(); setGps('GPS已连接'); }
+        if (!hasFix) { hasFix = true; activeStartedAt = Date.now(); setGps('GPS已连接'); keepScreenAwake(); }
         if (lastPoint && !paused) {
           const meters = metersBetween(lastPoint, current), elapsed = Math.max(.2, (current.at - lastPoint.at) / 1000);
           if (meters >= 2 && meters / elapsed <= 8) {
@@ -672,8 +687,11 @@
       window.cancelAnimationFrame(holdFrame);
       window.clearInterval(timer);
       if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+      releaseScreenLock();
       renderRun();
       state.run = { seconds, distance: Number((distanceMeters / 1000).toFixed(3)), completedAt: Date.now() };
+      delete state.liveRun;
+      save();
       const saveRun = state.trainingRecordId ? api(`/training-records/${state.trainingRecordId}/finish`, { method: 'POST', body: JSON.stringify({ distanceKm: state.run.distance, durationMin: Number((seconds / 60).toFixed(2)), completed: seconds > 0 && state.run.distance > 0 }) }) : Promise.resolve();
       saveRun.then(() => go(14)).catch((error) => { notify(error.message); go(14); });
     };
@@ -708,12 +726,14 @@
     pauseButton?.addEventListener('click', () => {
       if (!hasFix) { notify('等待GPS定位成功后才能开始训练。'); return; }
       paused = !paused;
-      if (paused) pausedAt = Date.now(); else { pausedTotal += Date.now() - pausedAt; pausedAt = 0; lastPoint = null; }
+      if (paused) { pausedAt = Date.now(); releaseScreenLock(); } else { pausedTotal += Date.now() - pausedAt; pausedAt = 0; lastPoint = null; keepScreenAwake(); }
       paceSegments = [];
       pauseButton.textContent = paused ? '▶' : 'Ⅱ';
       pauseButton.setAttribute('aria-label', paused ? '继续跑步' : '暂停跑步');
       setGps(paused ? '训练已暂停' : 'GPS已连接', paused ? '#f0b44d' : '#52dfbf'); renderRun();
     });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) releaseScreenLock(); else if (hasFix && !paused) keepScreenAwake(); });
+    if (savedRun) { pauseButton.textContent = paused ? '▶' : 'Ⅱ'; pauseButton.setAttribute('aria-label', paused ? '继续跑步' : '暂停跑步'); renderRun(); }
   }
   if (page === 'complete') {
     const run = state.run || { distance: 0, seconds: 0 };

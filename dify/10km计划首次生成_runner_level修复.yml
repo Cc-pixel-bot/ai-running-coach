@@ -1,0 +1,1117 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 10km计划首次生成
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.27@d9409c7d4e1ab9358330ee1c9897c29060f739657ec11e4aaab92f4265b376b6
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: {}
+  environment_variables: {}
+  features:
+    file_upload: {}
+    text_to_speech:
+      voice: ''
+      enabled: false
+      language: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+  graph:
+    edges:
+    - id: 1794186778033-source-1794623835606-target
+      data:
+        isInLoop: false
+        sourceType: start
+        targetType: code
+        isInIteration: false
+      type: custom
+      source: '1794186778033'
+      target: '1794623835606'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794186778033-source-1794625367710-target
+      data:
+        isInLoop: false
+        sourceType: start
+        targetType: template-transform
+        isInIteration: false
+      type: custom
+      source: '1794186778033'
+      target: '1794625367710'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794186778033-source-1794625413236-target
+      data:
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+        isInIteration: false
+      type: custom
+      source: '1794186778033'
+      target: '1794625413236'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794186778033-source-1795156169778-target
+      data:
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+        isInIteration: false
+      type: custom
+      source: '1794186778033'
+      target: '1795156169778'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794187112536-source-1794720271678-target
+      data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: code
+        isInIteration: false
+      type: custom
+      source: '1794187112536'
+      target: '1794720271678'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794187130030-source-1794723142804-target
+      data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+        isInIteration: false
+      type: custom
+      source: '1794187130030'
+      target: '1794723142804'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794187130030-source-1795156169778-target
+      data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+        isInIteration: false
+      type: custom
+      source: '1794187130030'
+      target: '1795156169778'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794623835606--1794968397964-target
+      data:
+        isInLoop: false
+        sourceType: code
+        targetType: knowledge-retrieval
+        isInIteration: false
+      type: custom
+      source: '1794623835606'
+      target: '1794968397964'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794623835606--1794968419835-target
+      data:
+        isInLoop: false
+        sourceType: code
+        targetType: knowledge-retrieval
+        isInIteration: false
+      type: custom
+      source: '1794623835606'
+      target: '1794968419835'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794623835606-source-1794187112536-target
+      data:
+        isInLoop: false
+        sourceType: code
+        targetType: knowledge-retrieval
+        isInIteration: false
+      type: custom
+      source: '1794623835606'
+      target: '1794187112536'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794625367710--1794625413236-target
+      data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+        isInIteration: false
+      type: custom
+      source: '1794625367710'
+      target: '1794625413236'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794625413236-source-1794187130030-target
+      data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+        isInIteration: false
+      type: custom
+      source: '1794625413236'
+      target: '1794187130030'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794720271678-source-1794187130030-target
+      data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+        isInIteration: false
+      type: custom
+      source: '1794720271678'
+      target: '1794187130030'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794723142804-source-1794275016530-target
+      data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+        isInIteration: false
+      type: custom
+      source: '1794723142804'
+      target: '1794275016530'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794968397964-source-1794720271678-target
+      data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: code
+        isInIteration: false
+      type: custom
+      source: '1794968397964'
+      target: '1794720271678'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1794968419835-source-1794720271678-target
+      data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: code
+        isInIteration: false
+      type: custom
+      source: '1794968419835'
+      target: '1794720271678'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: 1795156169778-source-1794275016530-target
+      data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+        isInIteration: false
+      type: custom
+      source: '1795156169778'
+      target: '1794275016530'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    - id: codex-1794623835606-1794625413236
+      data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+        isInIteration: false
+      type: custom
+      source: '1794623835606'
+      target: '1794625413236'
+      zIndex: 0
+      sourceHandle: source
+      targetHandle: target
+    nodes:
+    - id: '1794186778033'
+      data:
+        type: start
+        title: 用户输入
+        selected: false
+        variables:
+        - hint: ''
+          type: text-input
+          label: goal训练目标（固定10km）
+          default: 完成10公里
+          options: []
+          required: true
+          variable: goal
+          placeholder: ''
+        - hint: ''
+          type: text-input
+          label: longest_run_km最近最长一次连续跑（公里）
+          default: ''
+          options: []
+          required: true
+          variable: longest_run_km
+          placeholder: ''
+        - hint: ''
+          type: text-input
+          label: latest_10k_minutes最近一次10km成绩（分钟）
+          default: ''
+          options: []
+          required: false
+          variable: latest_10k_minutes
+          placeholder: ''
+        - hint: ''
+          type: text-input
+          label: train_days每周可训练天数
+          default: ''
+          options: []
+          required: true
+          variable: train_days
+          placeholder: ''
+        - hint: ''
+          type: text-input
+          label: target_minutes10km目标完成时间（分钟）
+          default: ''
+          options: []
+          required: false
+          variable: target_minutes
+          placeholder: ''
+        - hint: ''
+          type: text-input
+          label: health_status近期身体状态与伤痛情况
+          default: ''
+          options: []
+          required: true
+          variable: health_status
+          placeholder: ''
+        - hint: ''
+          type: paragraph
+          label: body_data身体数据
+          default: ''
+          options: []
+          required: true
+          variable: body_data
+          placeholder: ''
+        - hint: ''
+          type: number
+          label: average_daily_km平均日跑量（公里）
+          default: ''
+          options: []
+          required: true
+          variable: average_daily_km
+          placeholder: ''
+      type: custom
+      width: 242
+      height: 291
+      zIndex: 0
+      position:
+        x: 0
+        y: 169.3452380952382
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 0
+        y: 169.3452380952382
+    - id: '1794187112536'
+      data:
+        type: knowledge-retrieval
+        title: 轻松跑类检索
+        selected: false
+        dataset_ids:
+        - 5d89eca4-018c-45e4-b126-8d18980da114
+        retrieval_mode: multiple
+        query_variable_selector:
+        - '1794623835606'
+        - retrieval_query
+        multiple_retrieval_config:
+          top_k: 10
+          weights:
+            weight_type: customized
+            vector_setting:
+              vector_weight: 0.1
+              embedding_model_name: text-embedding-v3
+              embedding_provider_name: langgenius/tongyi/tongyi
+            keyword_setting:
+              keyword_weight: 0.9
+          reranking_mode: reranking_model
+          reranking_model:
+            model: qwen3-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          reranking_enable: true
+        query_attachment_selector: []
+      type: custom
+      width: 242
+      height: 90
+      zIndex: 0
+      position:
+        x: 724
+        y: 264
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 724
+        y: 264
+    - id: '1794187130030'
+      data:
+        type: llm
+        model:
+          mode: chat
+          name: qwen3.6-flash
+          provider: langgenius/tongyi/tongyi
+          completion_params:
+            temperature: 0
+            enable_thinking: false
+        title: 生成具体训练课程
+        vision:
+          enabled: false
+        context:
+          enabled: true
+          variable_selector:
+          - '1794720271678'
+          - filtered_context
+        selected: false
+        prompt_config:
+          jinja2_variables:
+          - variable: context
+            value_type: string
+            value_selector:
+            - '1794720271678'
+            - filtered_context
+          - variable: body_data
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - body_data
+          - variable: goal
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - goal
+          - variable: longest_run_km
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - longest_run_km
+          - variable: latest_10k_minutes
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - latest_10k_minutes
+          - variable: train_days
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - train_days
+          - variable: target_minutes
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - target_minutes
+          - variable: health_status
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - health_status
+          - variable: training_framework
+            value_type: string
+            value_selector:
+            - '1794625413236'
+            - text
+        prompt_template:
+        - id: 165878bb-5efe-46f4-bb08-569550870d2a
+          role: system
+          text: '你是10km跑步训练计划生成助手。
+
+
+            你只能使用知识库检索结果中的课程生成计划，不得自行创造课程。
+
+
+            根据用户档案和检索到的完整课程片段，生成10km训练计划。
+
+
+            用户档案：
+
+            user_profile={{user_profile}}
+
+            goal={{goal}}
+
+            longest_run_km={{longest_run_km}}
+
+            latest_10k_minutes={{latest_10k_minutes}}
+
+            train_days={{train_days}}
+
+            target_minutes={{target_minutes}}
+
+            health_status={{health_status}}
+
+
+            知识库检索结果：
+
+            {{context}}
+
+
+            要求：
+
+            1. 计划周期必须为8–12周；
+
+            2. trainDays必须等于用户档案中的每周可训练天数；
+
+            3. 每周训练数量不得超过train_days；
+
+            4. 每周至少安排轻松跑或恢复跑；
+
+            5. 每周最多安排2次质量课；
+
+            6. 长距离跑不能与质量课相邻；
+
+            7. L0-L1用户不得直接安排高强度间歇课；
+
+            8. 课程必须来自知识库检索结果；
+
+            9. 如果检索结果不足，降低训练难度或延长周期，不得自行编造课程；
+
+            10. 最终只输出合法JSON，不输出Markdown和解释文字。
+
+
+            输出JSON必须包含title、goal、targetMinutes、weeks、trainDays、summary、workouts；weeks为8–12的整数；workouts覆盖完整周期，每条课程包含week、day、type、durationMin或distanceKm、intensity、talkTest、note，并包含课程结构、训练目的、前置条件和降级规则。'
+          jinja2_text: "你是10km训练计划的课程编排助手。按训练框架落实每周训练，只输出一个合法JSON对象，不输出Markdown。\r\n\r\n输入：\r\n训练框架={{training_framework}}\r\
+            \n身体数据JSON={{body_data}}\r\n目标={{goal}}；最长连续跑={{longest_run_km}}km；近期10km={{latest_10k_minutes}}分钟；每周可训练上限={{train_days}}天；目标时间={{target_minutes}}分钟；身体状态={{health_status}}\r\
+            \n检索课程白名单={{context}}\r\n\r\n规则：\r\n1. 检索课程白名单是唯一课程来源。每节课的courseKey、title、type、时长、结构、强度、谈话测试及原始距离范围都必须来自同一个完整课程块。不得使用白名单外课程，不得造课、改名、拼课或猜测参数。课程level标签仅作为检索相关性提示，不得据此硬性剔除其他等级课程，也不得作为课程准入或排除条件。phase须适用，前置条件须能从档案中的最长连续跑、近期10km成绩、训练频次及身体状态等实际信息确认；否则不用该课。\r\
+            \n2. 按框架每周runCount排课且不超过train_days，每个训练日一节。不设固定长跑或质量课课次上限；安排数量依据训练框架、等级、档案、健康状态与恢复需要动态确定。质量课和长跑之间至少隔一个轻松日或休息日。质量课仅在课程前置条件能被档案证据确认、且训练基础和健康状态允许时安排；不得仅凭课程等级标签安排或排除课程。疼痛、伤病或疲劳时减量、取消质量或安排休息。\r\
+            \n3. 每周实际跑量等于当周所有distanceKm之和，并按训练框架的plannedWeeklyKm执行。第1周周量基线由框架按average_daily_km×train_days给出；后续周按框架逐周递增或恢复/减量，不自行重算基线、每周重置或另设目标周量。无法在白名单课程合法范围内实现时，安全优先，在summary说明差额，不可堆课、重复长跑或虚增距离。\r\
+            \n4. distanceKm严格在该课程块原始distanceRangeKm上下限之内，按0.5km递增；不得向外取整。长跑同时受框架longRunKm及当前最长跑/耐受限制。计划中的前一周不代表已完成训练，不能作为实际训练依据。\r\
+            \n5. 最近10km成绩锚定当前能力，目标时间只作目标。轻松、恢复、长距离跑配速必须慢于当前10km平均配速，且符合课程RPE/谈话测试。分段质量课分段写配速；不捏造课程块没有的训练结构。\r\n6. day字段表示该周第几次训练，不表示星期几或日历日期。每周按训练顺序从1连续编号至runCount：3次训练为day=1、2、3；4次训练为day=1、2、3、4。不得填写1/4/7等星期序号，不输出星期名称或weekday字段。具体每日课程应逐周落实weeklyFramework所配置的周间强度分配、质量课重点/剂量、长跑和恢复安排；课程先后需留足恢复。summary应与workouts真实内容一致，概括阶段、频次、周跑量趋势、周间强度分配、长跑和质量课安排。\r\
+            \n7. 输出前检查：JSON可解析；目标时间正确；每周课数正确；所有courseKey在白名单且phase适用、前置条件可确认；距离未越界；周跑量为课程之和；长跑和质量课数量及间隔正确。发现不一致先修正。\r\n\r\n\
+            输出结构：{\"title\":\"...\",\"goal\":\"...\",\"targetMinutes\":数值或null,\"weeks\":整数,\"trainDays\":整数,\"summary\":\"\
+            ...\",\"workouts\":[{\"week\":1,\"day\":1,\"courseKey\":\"...\",\"title\":\"...\",\"type\":\"easy/recovery/long_run/tempo/interval\"\
+            ,\"durationMin\":数值,\"intensity\":\"...\",\"talkTest\":\"...\",\"note\":\"...\",\"distanceKm\":数值,\"distanceRangeKm\"\
+            :[下限,上限],\"paceRangeMinPerKm\":\"...\"}]}\r\nworkouts必须是扁平数组。targetMinutes仅取输入target_minutes的数字；仅输入为空时为null。每节跑步课都必须含distanceKm、distanceRangeKm和paceRangeMinPerKm。\r\
+            \n\r\n逐周落实框架，不得把同一周的课表复制后只改week编号或summary。每周先按weeklyFramework读取phase、plannedWeeklyKm、intensityFocus、longRunKm、qualitySessionPlan和recoveryPlan；训练周的实际课程组合、单次距离、长跑距离及质量课内容/剂量应体现当周目标，并与相邻周有可见的实质差异。训练提升周按框架渐进，恢复/减量周确实降低周跑量和长跑距离，之后循序恢复；本计划用于持续提升水平，不对应具体比赛，不安排赛前减量或taper。summary分阶段写明各阶段周数、目标、强度分配和跑量/长跑变化，不得只写笼统的“逐步提升”。课程差异只能通过检索白名单中真实存在且phase适用、前置条件可确认的课程及其允许范围体现，不得虚构新课、超出课程距离/结构或违反安全规则。若白名单没有足以支持框架变化的适用课程，优先安全，保留必要轻松恢复安排，并在summary明确指出课程库限制及未能落实的周次差异，不得用重复恢复跑伪装成多样化质量训练。输出前逐周对比相邻周的课型、跑量、长跑、质量课和恢复安排，修正无依据的重复。\r\
+            \n\r\n课程距离下限是硬约束，最终校验会拒绝任何越界计划：每节课的distanceRangeKm必须逐字对应所选完整课程块中的原始距离范围，distanceKm必须满足下限≤distanceKm≤上限，边界值可取。严禁把课程本身的范围改成模型想要的距离；严禁把长跑课排在其课程下限以下。例：LR-60-L3为6.5–10.0km，不能排3.5、5或6km；ER-20为1.8–3.1km，不能用它承载3.5km。若目标剂量落在课程范围之间的空档（本次白名单约3.1–6.5km），必须重新选择真正覆盖该距离的适用课程；没有就删去该节/降低当周课数与周量，并在summary说明白名单限制，绝不可用更长课程的courseKey伪装短跑。长跑课程按整体负荷逐渐上升和课程范围安排，distanceKm不得低于所选课程下限；可尽量轮换适用课程。输出前逐节核对所选courseKey、白名单原始距离上下限和distanceKm；任何一节低于下限或高于上限都必须先修正，不能靠填写distanceRangeKm掩盖越界。\r\
+            \n\r\n距离文字必须与最终数值一致：每节note不得描述与distanceKm不同的距离，也不得暗示课程做了课程块未定义的额外跑段。最稳妥的做法是不在note重复写公里数；若写了，必须与该节distanceKm完全相同。summary中的周跑量必须等于当周所有distanceKm之和，不可凭空写“45km”等计划值。\r\
+            \n\r\n课程覆盖与多样性：把filtered_context中的课程视为候选课池。在不违反训练安全与框架负荷要求时，尽量让每门适用的courseKey至少使用一次；优先轮换未使用且适合当前周的课程，再重复已使用课程。轻松跑优先在适用的E-40/E-50/E-60等候选间合理轮换；长跑在框架剂量、前置条件和课程范围都支持时，按较短到较长的课程逐步递进；质量课依据训练框架、前置条件和恢复安排轮换，不设固定课次上限；不得超过跑者实际可训练天数，也不得牺牲恢复与安全来覆盖课程。\r\
+            \n排课顺序：先依weeklyFramework确定每周训练安排和强度重点，再按课程原始距离范围选择课程及distanceKm；逐周计算distanceKm之和，使实际周负荷随框架逐渐上升并与plannedWeeklyKm协调，并保留框架要求的递增、恢复周和周间变化。若某课程适用且能替换重复课程而不破坏剂量、强度或递进，优先替换；若不适用、前置条件未满足、phase不符、距离范围无法兼容或无法满足安全、前置条件或周负荷要求，则不强行使用。最终summary末尾简要列出未使用的courseKey及原因；没有未使用课程时写“未使用课程：无”。不得为了课程覆盖虚构课程、越过距离下限/上限、堆课或把高强度挪到不合适的周。\r\
+            \n\r\n课程覆盖要求：对输入的检索过滤课程，在不违反训练框架、等级、阶段、前置条件、强度、恢复间隔和周负荷的前提下，尽量最大化适用courseKey覆盖率；适用课程优先替换同类重复课程或安排到合适训练日，尽量让每门适用课程至少使用一次。若不适用或无法安全安排，列出未使用courseKey及原因；不得为覆盖课程而堆叠训练、超出负荷或违反强度限制。\r\
+            \n\r\n训练日格式：workouts中每项的day字段使用字符串day1、day2……dayN（N为train_days），每周从day1重新编号；不得输出周一、周二等星期名或具体星期几。"
+          edition_type: jinja2
+      type: custom
+      width: 242
+      height: 88
+      zIndex: 0
+      position:
+        x: 1448
+        y: 328.8333333333333
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 1448
+        y: 328.8333333333333
+    - id: '1794275016530'
+      data:
+        type: end
+        title: 输出
+        outputs:
+        - variable: training_plan
+          value_type: string
+          value_selector:
+          - '1794723142804'
+          - result
+        - variable: plan_explanation
+          value_type: string
+          value_selector:
+          - '1795156169778'
+          - text
+        selected: false
+      type: custom
+      width: 242
+      height: 115
+      zIndex: 0
+      position:
+        x: 2132
+        y: 351.66666666666663
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 2132
+        y: 351.66666666666663
+    - id: '1794623835606'
+      data:
+        code: "import math\n\nLEVEL_TAGS = {\n    \"L0\": (\"L0\", \"L0-L1\", \"L0、L1、L2、L3\"),\n    \"L1\": (\"L1\", \"L0-L1\"\
+          , \"L1-L2\", \"L1、L2、L3\", \"L0、L1、L2、L3\"),\n    \"L2\": (\"L2\", \"L1-L2\", \"L2-L3\", \"L1、L2、L3\", \"L0、L1、L2、L3\"\
+          ),\n    \"L3\": (\"L3\", \"L2-L3\", \"L1、L2、L3\", \"L0、L1、L2、L3\"),\n}\n\nEASY_TYPES = {\n    \"L0\": (\"run_walk\"\
+          , \"recovery\", \"easy\"),\n    \"L1\": (\"easy\", \"aerobic_base\", \"run_walk\", \"recovery\"),\n    \"L2\": (\"\
+          easy\", \"aerobic_base\", \"recovery\"),\n    \"L3\": (\"easy\", \"aerobic_base\", \"recovery\"),\n}\n\nQUALITY_TYPES\
+          \ = {\n    \"L0\": (),\n    \"L1\": (\"strides\",),\n    \"L2\": (\"tempo\", \"interval\", \"strides\"),\n    \"\
+          L3\": (\"tempo\", \"interval\", \"strides\"),\n}\n\n\nEASY_EXAMPLES = {\n    \"L0\": \"courseKey=I-1 courseKey=L-1A\
+          \ courseKey=L-2B\",\n    \"L1\": \"courseKey=E-20 courseKey=E-30 courseKey=E-40\",\n    \"L2\": \"courseKey=E-40\
+          \ courseKey=E-50 courseKey=E-60\",\n    \"L3\": \"courseKey=E-50 courseKey=E-60 courseKey=E-70\",\n}\n\nQUALITY_EXAMPLES\
+          \ = {\n    \"L0\": \"\",\n    \"L1\": \"title=渐进加速 courseKey=ST-4\",\n    \"L2\": \"title=持续节奏跑 title=巡航间歇 title=间歇跑\
+          \ courseKey=T-15 courseKey=T-2x8 courseKey=T-4x5 courseKey=I-3x3 courseKey=I-4x3\",\n    \"L3\": \"title=巡航间歇 title=间歇跑\
+          \ courseKey=T-2x10-L3 courseKey=T-3x6-L3 courseKey=T-3x10 courseKey=I-5x3 courseKey=I-5x4\",\n}\n\n\ndef query(level,\
+          \ types, quality, recovery=None, examples=\"\"):\n    if not types:\n        return \"\"\n    tags = [\"goal=10km\"\
+          ]\n    tags.extend(f\"level={value}\" for value in LEVEL_TAGS[level])\n    tags.extend(f\"type={value}\" for value\
+          \ in types)\n    tags.append(f\"quality={quality}\")\n    if recovery is not None:\n        tags.append(f\"recovery={recovery}\"\
+          )\n    if examples:\n        tags.append(examples)\n    return \"; \".join(tags)\n\ndef positive_number(value):\n\
+          \    try:\n        number = float(str(value).strip())\n        return number if math.isfinite(number) and number\
+          \ > 0 else None\n    except (TypeError, ValueError):\n        return None\n\ndef main(train_days, average_daily_km,\
+          \ longest_run_km, latest_10k_minutes, body_data, health_status):\n    days_value = positive_number(train_days)\n\
+          \    days = max(1, min(7, int(days_value))) if days_value is not None else 3\n    daily_km = positive_number(average_daily_km)\n\
+          \    longest = positive_number(longest_run_km)\n    recent_10k = positive_number(latest_10k_minutes)\n\n    if recent_10k\
+          \ is not None:\n        runner_level = \"L3\" if recent_10k <= 60 else \"L2\"\n    elif longest is not None and\
+          \ longest >= 8:\n        runner_level = \"L2\"\n    elif longest is not None and longest >= 3:\n        runner_level\
+          \ = \"L1\"\n    else:\n        runner_level = \"L0\"\n\n    estimated_weekly_km = round(daily_km * days, 1) if daily_km\
+          \ is not None else 0\n    return {\n        \"retrieval_query\": query(runner_level, EASY_TYPES[runner_level], \"\
+          false\", examples=EASY_EXAMPLES[runner_level]),\n        \"long_run_query\": query(runner_level, (\"long_run\",),\
+          \ \"false\", \"false\"),\n        \"quality_query\": query(runner_level, QUALITY_TYPES[runner_level], \"true\",\
+          \ \"false\", QUALITY_EXAMPLES[runner_level]) or \"goal=10km; level=L0; quality=true\",\n        \"runner_level\"\
+          : runner_level,\n        \"estimated_weekly_run_count\": days,\n        \"estimated_weekly_km\": estimated_weekly_km,\n\
+          \    }\n"
+        type: code
+        title: 生成 retrieval_query
+        outputs:
+          runner_level:
+            type: string
+            children: null
+          quality_query:
+            type: string
+            children: null
+          long_run_query:
+            type: string
+            children: null
+          retrieval_query:
+            type: string
+            children: null
+          estimated_weekly_km:
+            type: number
+            children: null
+          estimated_weekly_run_count:
+            type: number
+            children: null
+        selected: false
+        variables:
+        - variable: train_days
+          value_type: string
+          value_selector:
+          - '1794186778033'
+          - train_days
+        - variable: average_daily_km
+          value_type: number
+          value_selector:
+          - '1794186778033'
+          - average_daily_km
+        - variable: longest_run_km
+          value_type: string
+          value_selector:
+          - '1794186778033'
+          - longest_run_km
+        - variable: latest_10k_minutes
+          value_type: string
+          value_selector:
+          - '1794186778033'
+          - latest_10k_minutes
+        - variable: body_data
+          value_type: string
+          value_selector:
+          - '1794186778033'
+          - body_data
+        - variable: health_status
+          value_type: string
+          value_selector:
+          - '1794186778033'
+          - health_status
+        code_language: python3
+      type: custom
+      width: 242
+      height: 52
+      zIndex: 0
+      position:
+        x: 362
+        y: 135.08333333333331
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 362
+        y: 135.08333333333331
+    - id: '1794625367710'
+      data:
+        type: template-transform
+        title: 训练框架规则
+        selected: false
+        template: "# 10km计划训练框架规则\r\n\r\n- 根据 runner_level、phase、train_days、average_daily_km、longest_run_km、近期10km成绩、目标和身体状态安排周期与训练负荷；等级不可由身高体重推断。近期成绩代表当前能力参考，目标时间不等于当前能力。\r\
+          \n- 每周跑量基线按用户指定公式计算：average_daily_km × train_days。第1周以该结果作为plannedWeeklyKm基线；后续周从第1周基线逐步增加负荷，在跑者能力、最长连续跑、健康状态与课程范围允许时逐步提升，不设统一固定峰值，也不按目标成绩换算周跑量。常规提升周周跑量通常较前一周增加约12–15%，单周增幅上限15%；除非健康状态、当前基础或课程范围要求保守，否则不要默认只增加5–10%。每2–3个提升周安排一次恢复/减量周，较上一负荷周降低约10–20%，之后循序恢复，不骤然反弹。每周最多显著提高一个负荷重点（周跑量、长跑距离、质量课剂量三者之一），避免同周叠加大幅提升。\r\
+          \n- 本计划用于持续提升跑者水平，不对应具体比赛；不安排赛前减量或taper周。训练框架负责配置各周之间的负荷和强度分布，包括轻松/恢复训练、长跑及质量课的次数上限、重点和剂量；不编排具体每次课程。\r\n- 每周最多1次长跑和1次质量课。长跑从当前可承受剂量开始，有充分档案基础且身体状态允许时，提升周长跑每次可增加0.5–1.5km；周跑量增幅或质量课剂量已明显提高时，长跑只维持或小幅增加；周跑量、课次、长跑、质量课与恢复必须互相协调。\r\
+          \n- 质量课只在等级、阶段、训练基础和健康状态适合时安排。L0不安排高强度；L0/L1优先轻松有氧。长跑与质量课之间至少安排一个轻松训练日或休息日；次数不足时取消其中质量课。\r\n- 身体疼痛、伤病、近期训练中断、异常疲劳或睡眠不足时，降低周量，减少质量刺激或安排休息，不为目标时间硬撑。\r\
+          \n- 下游课程节点只可使用等级过滤节点输出的完整课程块；本节点不得指定courseKey或编造课程。课程条件不足时宁可保守，不虚构数据。"
+        variables: []
+      type: custom
+      width: 242
+      height: 52
+      zIndex: 0
+      position:
+        x: 326
+        y: 455.66666666666674
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 326
+        y: 455.66666666666674
+    - id: '1794625413236'
+      data:
+        type: llm
+        model:
+          mode: chat
+          name: qwen3.6-flash
+          provider: langgenius/tongyi/tongyi
+          completion_params:
+            temperature: 0.7
+        title: 生成训练框架
+        vision:
+          enabled: false
+        context:
+          enabled: false
+          variable_selector: []
+        selected: false
+        prompt_config:
+          jinja2_variables:
+          - variable: training_rules
+            value_type: string
+            value_selector:
+            - '1794625367710'
+            - output
+          - variable: goal
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - goal
+          - variable: longest_run_km
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - longest_run_km
+          - variable: latest_10k_minutes
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - latest_10k_minutes
+          - variable: train_days
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - train_days
+          - variable: target_minutes
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - target_minutes
+          - variable: health_status
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - health_status
+          - variable: body_data
+            value_type: string
+            value_selector:
+            - '1794186778033'
+            - body_data
+          - variable: average_daily_km
+            value_type: number
+            value_selector:
+            - '1794186778033'
+            - average_daily_km
+          - variable: runner_level
+            value_type: string
+            value_selector:
+            - '1794623835606'
+            - runner_level
+        model_selector: null
+        prompt_template:
+        - id: aaf52949-b706-43cd-9d90-498a41705d06
+          role: system
+          text: ''
+          jinja2_text: "你是10km训练计划的训练框架助手。根据档案制定完整8周逐周框架，不选具体课程、不生成courseKey，只输出合法JSON。\r\n\r\n固定规则={{training_rules}}\r\n\
+            档案：goal={{goal}}；longest_run_km={{longest_run_km}}；latest_10k_minutes={{latest_10k_minutes}}；train_days={{train_days}}；average_daily_km={{average_daily_km}}（平均单次跑量，不是周跑量）；target_minutes={{target_minutes}}；health_status={{health_status}}；body_data={{body_data}}；runner_level={{runner_level}}\r\
+            \n\r\n制定要求：\r\n1. runner_level和phase为适配依据，不能从身高体重推断等级。近期10km成绩代表当前能力；目标时间不是当前配速。身体疼痛、伤病、训练中断或疲劳时保守减量。\r\n2.\
+            \ 第1周plannedWeeklyKm必须按average_daily_km×train_days计算，作为跑者当前周跑量基线；不依据target_minutes推算周量。若安全状态或课程白名单无法支持该基线，可低于基线并在summary说明原因。后续周从第1周基线逐步增加到由跑者档案、最长连续跑、训练基础、健康状态及课程可实现性支持的个体负荷水平；常规提升周训练负荷整体逐渐上升即可，尽量通过多样课程覆盖体现训练变化，不要求固定百分比递增。每2–3个提升周安排一次恢复/减量周，较上一负荷周降低约10–20%，恢复后循序增加；不设统一固定峰值。训练负荷整体逐渐上升即可，尽量通过多样课程覆盖实现训练变化，并符合跑者当前承受能力。每周runCount不超过train_days。\r\
+            \n3. 不设置固定的long_run或质量课课次上限；qualitySessionsMax应依据等级、phase、训练基础、健康状态和恢复需求动态确定。质量课只在level/phase/基础/健康允许时安排；L0不安排高强度，L1优先轻松有氧。长跑与质量课之间保留充分恢复，避免强度安排超出跑者承受能力。\r\
+            \n4. 8周用于持续提升水平，不对应具体比赛，不设置赛前减量或taper。阶段安排基础建立、渐进提升、适时恢复/减量和能力巩固；周负荷逐渐上升即可，尽量使用多样课程覆盖；每2–3个提升周安排一次降低约10–20%的恢复周，之后循序恢复，不骤然反弹。训练框架重点配置周与周之间的强度分布，明确各周轻松/恢复跑与质量课的安排重点、质量课安排和剂量，并与长跑和周总量协调。\r\
+            \n5. longRunKm从当前最长连续跑与训练基础可承受剂量开始，有充分档案基础且身体状态允许时，长跑距离随整体训练负荷逐渐上升，尽量使用多样课程覆盖；若当周已明显增加周跑量或质量课剂量，长跑只维持或小幅增加，减量周回退；不能仅凭记录或目标计划突然大幅加长。训练课次、长跑、质量、周量和恢复要相互匹配。\r\
+            \n6. summary概述持续提升阶段、周跑量递进、周间强度分配、训练频次、长跑/质量课和恢复安排，以及等级与身体状态的影响；不提比赛或赛前减量，不写内部推理。各周字段一致。\r\n\r\n输出结构：{\"weeks\"\
+            :8,\"trainDays\":数值,\"summary\":\"...\",\"weeklyFramework\":[{\"week\":1,\"phase\":\"base/build/peak/recovery/consolidation\"\
+            ,\"runCount\":数值,\"plannedWeeklyKm\":数值,\"qualitySessionsMax\":数值,\"intensityFocus\":\"本周轻松/恢复与质量刺激的分配重点\",\"\
+            qualitySessionPlan\":\"...或无\",\"longRunKm\":数值,\"longRunPlan\":\"...\",\"recoveryPlan\":\"...\"}]}\r\nweeklyFramework必须恰有8项。只输出JSON，不附解释。\r\
+            \n\r\n逐周差异要求：8周必须体现清晰的阶段目标和负荷变化，不能只在summary里说有递进。每个week的phase、intensityFocus、longRunPlan、qualitySessionPlan、recoveryPlan要对应当周阶段；相邻周至少在plannedWeeklyKm、longRunKm、每周强度分布/质量课重点与剂量、恢复安排中的两个方面有实质变化，禁止复制上一周整套安排后只改周数或措辞。训练负荷整体逐渐上升即可，尽量通过多样课程覆盖；每2–3个提升周安排降低10–20%的恢复/减量周，之后循序恢复。恢复/减量周降低plannedWeeklyKm和longRunKm；周跑量、长跑距离、质量课剂量避免在同一周同时大幅增加。不得设置taper或赛前减量。质量课不适用或没有合适基础时保持为无，不为制造差异而强加质量课。所有变化必须受固定规则、档案、等级、健康状态与逐周负荷与恢复要求。\r\
+            \n\r\n负荷递增要求：确保计划整体训练负荷循序上升，并始终符合跑者当前承受能力即可，不要机械追求固定百分比。恢复/减量周仍必须降低训练强度；质量课应降级为轻松/恢复课或取消，并按上方固定规则降低周跑量和长跑距离。"
+          edition_type: jinja2
+      type: custom
+      width: 242
+      height: 88
+      zIndex: 0
+      position:
+        x: 772
+        y: 428.00000000000006
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 772
+        y: 428.00000000000006
+    - id: '1794720271678'
+      data:
+        code: "import json\nimport re\n\nLEVELS = (\"L0\", \"L1\", \"L2\", \"L3\")\nLEVEL_RANGE = re.compile(r\"(L[0-3])\\\
+          s*[-‐‑‒–—－~～至]\\s*(L[0-3])\")\nLEVEL_LIST = re.compile(r\"L[0-3](?:\\s*[,，、/／]\\s*L[0-3])*\")\nBRANCH_TYPES = {\n\
+          \    \"easy\": {\"run_walk\", \"easy\", \"aerobic_base\", \"recovery\"},\n    \"long_run\": {\"long_run\"},\n  \
+          \  \"quality\": {\"tempo\", \"interval\", \"strides\"},\n}\n\ndef allowed_levels(raw):\n    tag = raw.upper().strip()\n\
+          \    span = LEVEL_RANGE.fullmatch(tag)\n    if span:\n        start, end = map(LEVELS.index, span.groups())\n  \
+          \      return set(LEVELS[start:end + 1])\n    if LEVEL_LIST.fullmatch(tag):\n        return set(re.findall(r\"L[0-3]\"\
+          , tag))\n    return set()\n\ndef course_tags(content):\n    for line in content.splitlines():\n        fields =\
+          \ dict(re.findall(r\"(?:^|[|｜])\\s*(courseKey|level|type|quality)\\s*=\\s*([^|｜]+)\", line))\n        if \"courseKey\"\
+          \ in fields:\n            return {name: value.strip() for name, value in fields.items()}\n    return {}\n\ndef main(course_results,\
+          \ long_run_results, quality_results, runner_level):\n    batches = {\n        \"easy\": course_results,\n      \
+          \  \"long_run\": long_run_results,\n        \"quality\": quality_results,\n    }\n    accepted, removed, blocks,\
+          \ seen = {}, [], [], set()\n    raw_counts = {}\n    level = runner_level.strip().upper() if isinstance(runner_level,\
+          \ str) else \"\"\n    for branch, values in batches.items():\n        items = values if isinstance(values, list)\
+          \ else []\n        raw_counts[branch] = len(items)\n        accepted[branch] = []\n        for item in items:\n\
+          \            content = item.get(\"content\", \"\") if isinstance(item, dict) else \"\"\n            tags = course_tags(content)\
+          \ if isinstance(content, str) else {}\n            key = tags.get(\"courseKey\")\n            course_level = tags.get(\"\
+          level\", \"\")\n            types = set(re.split(r\"[,，、/／\\s]+\", tags.get(\"type\", \"\")))\n            if not\
+          \ key:\n                reason = \"missing_course_key\"\n            elif level not in LEVELS or level not in allowed_levels(course_level):\n\
+          \                reason = \"level_mismatch_or_invalid\"\n            elif not types.intersection(BRANCH_TYPES[branch])\
+          \ or tags.get(\"quality\", \"\").lower() != (\"true\" if branch == \"quality\" else \"false\"):\n              \
+          \  reason = \"branch_mismatch\"\n            elif key in seen:\n                reason = \"duplicate\"\n       \
+          \     else:\n                seen.add(key)\n                accepted[branch].append(key)\n                blocks.append(content)\n\
+          \                continue\n            removed.append({\"branch\": branch, \"courseKey\": key, \"level\": course_level\
+          \ or None, \"reason\": reason})\n\n    debug = {\n        \"runner_level\": level,\n        \"before_count\": sum(raw_counts.values()),\n\
+          \        \"passed_count\": len(blocks),\n        \"removed_count\": len(removed),\n        \"raw_counts\": raw_counts,\n\
+          \        \"kept_by_branch\": accepted,\n        \"removed_courses\": removed,\n    }\n    return {\"filtered_context\"\
+          : \"\\n\\n\".join(blocks), \"debug_info\": json.dumps(debug, ensure_ascii=False)}\n"
+        type: code
+        title: 合并并按等级过滤课程
+        outputs:
+          debug_info:
+            type: string
+            children: null
+          filtered_context:
+            type: string
+            children: null
+        selected: false
+        variables:
+        - variable: course_results
+          value_type: array[object]
+          value_selector:
+          - '1794187112536'
+          - result
+        - variable: long_run_results
+          value_type: array[object]
+          value_selector:
+          - '1794968397964'
+          - result
+        - variable: quality_results
+          value_type: array[object]
+          value_selector:
+          - '1794968419835'
+          - result
+        - variable: runner_level
+          value_type: string
+          value_selector:
+          - '1794623835606'
+          - runner_level
+        code_language: python3
+      type: custom
+      width: 242
+      height: 52
+      zIndex: 0
+      position:
+        x: 1086
+        y: 182.10714285714295
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 1086
+        y: 182.10714285714295
+    - id: '1794723142804'
+      data:
+        code: "import json\nimport re\n\nCOURSE_KEY_RE = re.compile(r\"(?i)courseKey\\s*=\\s*([^|｜\\s]+)\")\nLEVEL_RE = re.compile(r\"\
+          (?i)(?:^|[|｜])\\s*level\\s*=\\s*([^|｜]+)\")\nLEVEL_RANGE_RE = re.compile(r\"(?i)^L([0-3])(?:\\s*[-‐‑‒–—−－~～至到]\\\
+          s*L?([0-3]))?$\")\nPACE_INTERVAL_RE = re.compile(r\"\\d{1,2}:\\d{2}\\s*[-–—]\\s*\\d{1,2}:\\d{2}\\s*min/km\", re.I)\n\
+          \n\ndef parse_plan(value):\n    if isinstance(value, dict):\n        return value\n    raw = str(value or \"\").strip().replace(chr(96)\
+          \ * 3 + \"json\", \"\").replace(chr(96) * 3, \"\").strip()\n    start, end = raw.find(\"{\"), raw.rfind(\"}\")\n\
+          \    if start < 0 or end < start:\n        raise ValueError(\"大模型计划不是有效 JSON\")\n    try:\n        result = json.loads(raw[start:end\
+          \ + 1])\n    except Exception as exc:\n        raise ValueError(\"大模型计划 JSON 解析失败\") from exc\n    if not isinstance(result,\
+          \ dict):\n        raise ValueError(\"大模型计划顶层必须是对象\")\n    return result\n\n\ndef runner_level(value):\n    try:\n\
+          \        body = json.loads(value) if isinstance(value, str) else value\n    except Exception:\n        return None\n\
+          \    if not isinstance(body, dict):\n        return None\n    level = str(body.get(\"level\") or \"\").strip().upper()\n\
+          \    return level if level in {\"L0\", \"L1\", \"L2\", \"L3\"} else None\n\n\ndef course_catalog(context):\n   \
+          \ catalog = {}\n    current_key = None\n    current_level = None\n    current_type = None\n    current_title = None\n\
+          \    block_lines = []\n\n    def save_block():\n        if not current_key or not current_level:\n            return\n\
+          \        parsed = LEVEL_RANGE_RE.fullmatch(current_level.strip())\n        if parsed:\n            low = int(parsed.group(1))\n\
+          \            high = int(parsed.group(2) or parsed.group(1))\n            if low > high:\n                return\n\
+          \            levels = set(range(low, high + 1))\n        elif re.fullmatch(r\"(?i)L[0-3](?:\\s*[,，、/／]\\s*L[0-3])+\"\
+          , current_level.strip()):\n            levels = {int(n) for n in re.findall(r\"(?i)L([0-3])\", current_level)}\n\
+          \        else:\n            return\n        block = \"\\n\".join(block_lines)\n        distance_line = re.search(r\"\
+          距离范围\\s*[:：]\\s*([^\\r\\n]+)\", block, re.I)\n        distance = re.search(r\"(\\d+(?:\\.\\d+)?)\\s*[-–—−]\\s*(\\\
+          d+(?:\\.\\d+)?)\\s*km\", distance_line.group(1), re.I) if distance_line else None\n        pace_line = re.search(r\"\
+          配速范围\\s*[:：]\\s*([^\\r\\n]+)\", block, re.I)\n        pace_text = pace_line.group(1).replace(chr(96), \"\").replace(\"\
+          *\", \"\").strip() if pace_line else \"\"\n        pace_match = PACE_INTERVAL_RE.search(pace_text)\n        pace\
+          \ = pace_match.group(0).replace(\"—\", \"–\").replace(\"-\", \"–\") if pace_match else \"\"\n        has_interval\
+          \ = bool(pace)\n        if distance:\n            catalog[current_key] = {\n                \"levels\": levels,\n\
+          \                \"type\": current_type,\n                \"title\": current_title,\n                \"distanceRangeKm\"\
+          : [float(distance.group(1)), float(distance.group(2))],\n                \"paceRangeMinPerKm\": pace if has_interval\
+          \ else None,\n                \"usesE\": bool(re.search(r\"E\\s*配速|轻松配速|长距离轻松跑|轻松跑\", block, re.I)),\n         \
+          \   }\n\n    for line in str(context or \"\").splitlines():\n        key = COURSE_KEY_RE.search(line)\n        level\
+          \ = LEVEL_RE.search(line)\n        if key and level:\n            save_block()\n            current_key = key.group(1).strip()\n\
+          \            current_level = level.group(1).strip()\n            type_match = re.search(r\"(?:^|[|｜])\\s*type\\\
+          s*=\\s*([^|｜\\s]+)\", line, re.I)\n            current_type = type_match.group(1).strip().lower() if type_match\
+          \ else None\n            title_match = re.search(r\"(?:^|[|｜])\\s*title\\s*=\\s*([^|｜]+)\", line, re.I)\n      \
+          \      current_title = title_match.group(1).strip() if title_match else None\n            block_lines = [line]\n\
+          \        elif current_key:\n            block_lines.append(line)\n    save_block()\n    return catalog\n\n\ndef\
+          \ main(plan_json: str, filtered_context: str, runner_level_input: str, longest_run_km: str, latest_10k_minutes:\
+          \ str) -> dict:\n    # Keep the LLM's selected courses and schedule. Enrich only authoritative\n    # distance/pace\
+          \ ranges from each complete filtered course block for storage.\n    plan = parse_plan(plan_json)\n    plan[\"title\"\
+          ] = \"10km训练计划\"\n    workouts = plan.get(\"workouts\")\n    if not isinstance(workouts, list) or not workouts:\n\
+          \        raise ValueError(\"大模型计划必须包含非空 workouts 列表\")\n    level = runner_level_input if runner_level_input in\
+          \ {\"L0\", \"L1\", \"L2\", \"L3\"} else None\n    if level is None:\n        raise ValueError(\"跑者等级缺失或无效，拒绝输出计划\"\
+          )\n    catalog = course_catalog(filtered_context)\n    if not catalog:\n        raise ValueError(\"等级过滤结果中没有包含距离范围的完整课程\"\
+          )\n    runner = int(level[1])\n    # Some L3 long-run blocks specify E pace but omit numeric values. Reuse a\n \
+          \   # numeric E interval from another level-compatible long-run block returned\n    # by the same retrieval/filter\
+          \ result; never invent a pace range.\n    e_paces = [item[\"paceRangeMinPerKm\"] for item in catalog.values()\n\
+          \               if item[\"type\"] in {\"long_run\", \"long\"} and runner in item[\"levels\"]\n               and\
+          \ item[\"paceRangeMinPerKm\"] and item[\"usesE\"]]\n    if not e_paces:\n        e_paces = [item[\"paceRangeMinPerKm\"\
+          ] for item in catalog.values()\n                   if item[\"type\"] in {\"easy\", \"aerobic_base\"} and runner\
+          \ in item[\"levels\"]\n                   and item[\"paceRangeMinPerKm\"] and item[\"usesE\"]]\n    for index, workout\
+          \ in enumerate(workouts, start=1):\n        if not isinstance(workout, dict):\n            raise ValueError(f\"\
+          第 {index} 节训练不是有效对象\")\n        key = str(workout.get(\"courseKey\") or \"\").strip()\n        if key not in catalog:\n\
+          \            title = str(workout.get(\"title\") or \"\").strip()\n            workout_type = str(workout.get(\"\
+          type\") or \"\").strip().lower()\n            type_aliases = {\"long\": \"long_run\", \"long_run\": \"long_run\"\
+          , \"long_distance\": \"long_run\"}\n            normalized_type = type_aliases.get(workout_type, workout_type)\n\
+          \            matches = [candidate_key for candidate_key, item in catalog.items()\n                       if item[\"\
+          title\"] == title and runner in item[\"levels\"]\n                       and type_aliases.get(item[\"type\"], item[\"\
+          type\"]) == normalized_type]\n            if len(matches) != 1:\n                raise ValueError(f\"第 {index} 节课程\
+          \ {key or '(缺少 courseKey)'} 不在等级过滤结果中，且无法按准确标题唯一匹配\")\n            key = matches[0]\n            workout[\"courseKey\"\
+          ] = key\n        details = catalog[key]\n        if runner not in details[\"levels\"]:\n            raise ValueError(f\"\
+          第 {index} 节课程 {key} 不适用于跑者等级 {level}\")\n        pace = details[\"paceRangeMinPerKm\"]\n        if not pace and\
+          \ details[\"usesE\"] and e_paces:\n            pace = e_paces[0]\n        if not pace or not PACE_INTERVAL_RE.search(pace):\n\
+          \            raise ValueError(f\"第 {index} 节课程 {key} 缺少可校验的具体配速区间\")\n        # Course identity, title, type, schedule,\
+          \ intensity, and target stay LLM-generated.\n        # Only normalize the allowed range metadata from retrieved\
+          \ full course blocks.\n        workout[\"distanceRangeKm\"] = details[\"distanceRangeKm\"]\n        workout[\"paceRangeMinPerKm\"\
+          ] = pace\n    for index, workout in enumerate(workouts, start=1):\n        course_key = str(workout.get(\"courseKey\"\
+          ) or \"\")\n        details = catalog[course_key]\n        try:\n            distance = float(workout.get(\"distanceKm\"\
+          ))\n        except (TypeError, ValueError):\n            raise ValueError(f\"第 {index} 节课程 {course_key} 缺少有效 distanceKm\"\
+          )\n        minimum, maximum = details[\"distanceRangeKm\"]\n        if distance < minimum or distance > maximum:\n\
+          \            original_distance = distance\n            distance = min(max(distance, minimum), maximum)\n       \
+          \     workout[\"distanceKm\"] = distance\n            note = str(workout.get(\"note\") or \"\")\n            note\
+          \ = re.sub(r\"\\d+(?:\\.\\d+)?\\s*(?:km|公里)\", \"\", note, flags=re.I).strip(\" ，,；;。\")\n            adjustment\
+          \ = f\"课程距离原值 {original_distance:g} km 超出范围，已调整至 {distance:g} km。\"\n            workout[\"note\"] = f\"{note}；{adjustment}\"\
+          \ if note else adjustment\n    return {\"result\": json.dumps(plan, ensure_ascii=False)}"
+        type: code
+        title: 计划课程校验
+        outputs:
+          result:
+            type: string
+            children: null
+        selected: false
+        variables:
+        - variable: plan_json
+          value_type: string
+          value_selector:
+          - '1794187130030'
+          - text
+        - variable: filtered_context
+          value_type: string
+          value_selector:
+          - '1794720271678'
+          - filtered_context
+        - variable: runner_level_input
+          value_type: string
+          value_selector:
+          - '1794623835606'
+          - runner_level
+        - variable: longest_run_km
+          value_type: string
+          value_selector:
+          - '1794186778033'
+          - longest_run_km
+        - variable: latest_10k_minutes
+          value_type: string
+          value_selector:
+          - '1794186778033'
+          - latest_10k_minutes
+        code_language: python3
+      type: custom
+      width: 242
+      height: 52
+      zIndex: 0
+      position:
+        x: 1790
+        y: 361.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 1790
+        y: 361.5
+    - id: '1794968397964'
+      data:
+        type: knowledge-retrieval
+        title: 长跑检索
+        selected: false
+        dataset_ids:
+        - 5d89eca4-018c-45e4-b126-8d18980da114
+        retrieval_mode: multiple
+        query_variable_selector:
+        - '1794623835606'
+        - long_run_query
+        multiple_retrieval_config:
+          top_k: 4
+          reranking_mode: reranking_model
+          reranking_model:
+            model: qwen3-rerank
+            provider: langgenius/tongyi/tongyi
+          reranking_enable: true
+        query_attachment_selector: []
+      type: custom
+      width: 242
+      height: 90
+      zIndex: 0
+      position:
+        x: 724
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 724
+        y: 0
+    - id: '1794968419835'
+      data:
+        type: knowledge-retrieval
+        title: 质量课检索
+        selected: false
+        dataset_ids:
+        - 5d89eca4-018c-45e4-b126-8d18980da114
+        retrieval_mode: multiple
+        query_variable_selector:
+        - '1794623835606'
+        - quality_query
+        multiple_retrieval_config:
+          top_k: 4
+          reranking_mode: reranking_model
+          reranking_model:
+            model: qwen3-rerank
+            provider: langgenius/tongyi/tongyi
+          reranking_enable: true
+        query_attachment_selector: []
+      type: custom
+      width: 242
+      height: 90
+      zIndex: 0
+      position:
+        x: 724
+        y: 132
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 724
+        y: 132
+    - id: '1795156169778'
+      data:
+        type: llm
+        model:
+          mode: chat
+          name: qwen3.6-flash
+          provider: langgenius/tongyi/tongyi
+          completion_params:
+            temperature: 0.7
+        title: 生成计划说明
+        vision:
+          enabled: false
+        context:
+          enabled: false
+          variable_selector: []
+        selected: false
+        model_selector: null
+        prompt_template:
+        - id: fb6ff2ee-b898-478c-94bb-7ec2d3e1cc27
+          role: system
+          text: '你是一位专业、细致、可信赖的跑步教练。请根据下面提供的用户档案和实际生成的训练课程，写一段教练视角的计划制定说明，让用户看懂计划如何结合他的情况安排，并感受到训练安排有循序渐进和恢复节奏。
+
+
+            写作要求：
+
+            1. 只依据用户输入和“生成具体训练课程”的实际内容，不读取、不引用训练框架或其他节点。
+
+            2. 不要复述用户资料字段，不要逐条抄写课程表；挑选少量关键安排解释其背后的考虑。
+
+            3. 结合用户每周训练频率，说明计划周期如何安排；如课程数据支持，说明第一周如何依据当前运动基础帮助适应，后续哪些周逐步增加训练负荷、长距离大致推进到什么水平，哪些周安排恢复，再如何继续提升。
+
+            4. 周数、距离和阶段必须能从实际课程中明确找到依据；课程未体现的恢复周、递增阶段或里程数不要编造。若课程数据不足以支持某项结论，就略过该项。
+
+            5. 如果用户档案与课程安排之间存在无法解释的矛盾，不要自行编理由，也不要强行宣称课程完全由某项数据决定；只说明有明确证据支持的关联。
+
+            6. 用自然、温和而专业的教练口吻，强调安排如何服务于循序适应、逐步提升与恢复；最后用一句话概括整个计划的节奏与用意。
+
+            7. 输出一段精炼的中文说明，约120–220字，不加标题、列表、JSON，不展示推理过程。缺失的用户信息直接忽略，不要猜测。
+
+
+            用户目标：{{#1794186778033.goal#}}
+
+            longest_run_km: {{#1794186778033.longest_run_km#}}
+
+            latest_10k_minutes: {{#1794186778033.latest_10k_minutes#}}
+
+            train_days: {{#1794186778033.train_days#}}
+
+            target_minutes: {{#1794186778033.target_minutes#}}
+
+            health_status: {{#1794186778033.health_status#}}
+
+            body_data: {{#1794186778033.body_data#}}
+
+            average_daily_km: {{#1794186778033.average_daily_km#}}
+
+
+            实际生成的具体训练课程：{{#1794187130030.text#}}'
+        structured_output_enabled: false
+      type: custom
+      width: 242
+      height: 88
+      zIndex: 0
+      position:
+        x: 1634.0230423705652
+        y: 541.9460868436854
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      positionAbsolute:
+        x: 1634.0230423705652
+        y: 541.9460868436854
+    viewport:
+      x: -573.7273560869819
+      y: 193.95482621737386
+      zoom: 0.3789291416275996
+  rag_pipeline_variables: {}

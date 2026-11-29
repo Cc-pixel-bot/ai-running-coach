@@ -35,7 +35,7 @@ docker compose -f docker-compose.http-test.yml up --build -d
 docker compose -f docker-compose.http-test.yml ps
 ```
 
-手机浏览器访问 `http://服务器公网IP`。HTTP 不加密登录密码、训练档案和训练反馈等数据，适合短期功能演示；请只用测试账号和虚构信息，不要收集真实健康/伤病数据。不要把此模式作为正式服务长期开放。
+手机浏览器访问 `http://服务器公网IP`。HTTP 不加密登录密码、训练档案和训练反馈等数据，而且手机浏览器通常不会在非安全来源开放 GPS 定位；此模式只适合短期检查页面是否可访问。请只用测试账号和虚构信息，不要收集真实健康/伤病数据，也不要长期开放。跑步 GPS 演示必须配置域名并启用 HTTPS。
 
 ### 域名 + HTTPS 模式
 
@@ -47,13 +47,13 @@ docker compose -f docker-compose.cloud.yml ps
 docker compose -f docker-compose.cloud.yml logs --tail 100 caddy api mysql
 ```
 
-域名解析生效且 80/443 可从公网访问时，Caddy 会自动签发并续期 HTTPS 证书；Caddy 的 `/data` 卷必须长期保留。详见 [Caddy 自动 HTTPS 文档](https://caddyserver.com/docs/automatic-https)。
+域名解析生效且 80/443 可从公网访问时，Caddy 会自动签发并续期 HTTPS 证书；Caddy 的 `/data` 卷必须长期保留。HTTPS 是 iPhone Safari 和 Android Chrome 开放定位权限的必要条件。详见 [Caddy 自动 HTTPS 文档](https://caddyserver.com/docs/automatic-https)。
 
 ## 上线后检查
 
 1. 打开 `https://你的域名/api/health`，确认返回 `status: ok` 和 `database: connected`。
 2. 用手机浏览器打开 `https://你的域名`，注册新账号并登录。
-3. 检查档案保存、计划生成、计划查看和反馈调整；确认 Dify 两个工作流正常。
+3. 用 iPhone Safari 和 Android Chrome 分别检查登录、档案保存、计划生成、计划查看和反馈调整；确认 Dify 两个工作流正常，并在跑步页授权定位。
 4. 设置并实际演练数据库备份与恢复。MySQL 数据保存在 Docker 命名卷 `zhicheng_cloud_mysql_data` 中；重建/升级时不要删除该卷。
 5. 记录服务器系统更新、密钥轮换、域名和备份恢复负责人。
 

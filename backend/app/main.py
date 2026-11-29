@@ -483,7 +483,7 @@ def get_profile(db, user_id: str):
     body_data = json_value(row["body_data"]) or {}
     if not isinstance(body_data, dict):
         body_data = {}
-    # Runner level is calculated by the Dify RE node, not by the backend.
+    # Runner level is calculated by the Dify "生成 retrieval_query" code node from latest 10km and longest-run inputs.
     # Remove any legacy value persisted by older backend versions.
     body_data.pop("level", None)
     health = body_data.get("health", [])
@@ -718,17 +718,22 @@ def plan_from_dify(db, user_id: str, profile: dict):
         course_name = re.sub(rf"^{re.escape(course_key)}\s*(?:[-:：|｜]\s*)?", "", course_name).strip() if course_key else course_name
         course_key = canonical_course_key(course_key, course_name)
         catalog = db.execute(text("SELECT id,name,type,level,content FROM course_catalog WHERE source_key=:key AND is_active=TRUE"), {"key": course_key}).mappings().first()
-        if not (course_key and course_name and 1 <= week <= weeks and 1 <= day <= 7 and (duration or distance)
-                and item.get("intensity") and workout_type):
-            raise HTTPException(status_code=502, detail=f"Dify 计划课程 {course_key or '（缺少编号）'} 缺少有效课程名、日期、训练目标、强度或课程类型")
-        if not catalog or normalize_catalog_course_type(catalog["type"]) != workout_type:
-            raise HTTPException(status_code=502, detail=f"Dify 课程 {course_key} 不在当前知识库目录中，或返回类型与目录不一致")
+        if not (course_key and 1 <= week <= weeks and 1 <= day <= 7 and (duration or distance)
+                and item.get("intensity")):
+            raise HTTPException(status_code=502, detail=f"Dify 计划课程 {course_key or '（缺少编号）'} 缺少有效编号、日期、训练目标或强度")
+        if not catalog:
+            raise HTTPException(status_code=502, detail=f"Dify 课程 {course_key} 不在当前知识库目录中")
+        # courseKey is the stable identity. Repair model title/type drift from
+        # the active catalog instead of rejecting an otherwise valid course.
+        workout_type = normalize_catalog_course_type(catalog["type"])
+        if not workout_type:
+            raise HTTPException(status_code=502, detail=f"课程目录中的 {course_key} 缺少有效课程类型")
         # Persist the exact directory title whenever the selected courseKey maps
         # to that entry. This repairs model spacing/wording drift by course name.
         course_name = catalog["name"]
-        # Require explicit ranges from the Dify result, then apply the exact
-        # range and pace snapshot read from the currently associated dataset.
-        distance_min, distance_max, pace_range = workout_range_values(item, catalog["content"], required=True)
+        # Accept omitted ranges and fill them from the catalog; catalog values
+        # remain authoritative for the persisted range and pace snapshot.
+        distance_min, distance_max, pace_range = workout_range_values(item, catalog["content"], required=False)
         if workout_type != "rest":
             distance = target_distance_value(distance, distance_min, distance_max)
         course_ids_by_position[(week, day)] = catalog["id"]

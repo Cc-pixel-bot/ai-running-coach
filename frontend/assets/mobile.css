@@ -307,13 +307,14 @@ html[data-page^="18 "] main [class*="text-slate-400"] {
 html[data-page^="18 "] #plan-adjustment-explanation p {
   font-size: 13px !important;
   line-height: 1.75 !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
   white-space: pre-line !important;
   line-break: strict !important;
   text-wrap: pretty !important;
-  text-wrap: balance !important;
   text-align: justify !important;
   text-justify: inter-character !important;
-  text-align-last: start !important;
+  text-align-last: left !important;
 }
 
 html[data-page^="18 "] header[data-purpose="top-navigation"] h1 {
